@@ -181,9 +181,16 @@
   .includes li:last-child{border:none}
   .includes .ck{color:var(--volt);font-weight:700}
 
+  /* ---------- video ---------- */
+  .video-section{background:var(--bg2)}
+  .video-shell{max-width:430px;margin:36px auto 0;border-radius:24px;overflow:hidden;
+    box-shadow:0 30px 90px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.08);background:#000}
+  .video-shell video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+
   /* ---------- lifestyle ---------- */
   .life{background:var(--bg2)}
-  .life .shot{margin-top:32px}
+  .life .shot{margin:32px auto 0;max-width:760px}
+  .life .shot img{aspect-ratio:4/5;object-fit:cover;object-position:50% 38%;display:block}
 
   /* ---------- reviews ---------- */
   .rev-shell{margin-top:32px;border:1.5px dashed #3a3a3e;border-radius:24px;padding:64px 32px;text-align:center;max-width:720px;margin-left:auto;margin-right:auto}
@@ -215,7 +222,7 @@
 </style>
 <script defer src="https://stats.mojolabsai.com/script.js" data-website-id="2fcfb508-6bf8-42b8-a7c0-bf0e3f0b7806"></script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||!window.umami)return;var h=a.getAttribute('href')||'';if(h.indexOf('tel:')===0)umami.track('call-click');else if(h.indexOf('mailto:')===0)umami.track('email-click');});</script>
-<meta property="og:type" content="website"><meta property="og:site_name" content="Pickleball Hooked"><meta property="og:title" content="Pickleball Hooked — A Better Home for Your Pickleball Gear"><meta property="og:description" content="Pickleball Hooked is a purpose-built hook that keeps your paddle organized, protected, and ready for the next game. Hook your paddle. Grab it. Play."><meta property="og:url" content="https://pickleballhooked.com/"><meta property="og:image" content="https://pickleballhooked.com/photos/hero-main.webp"><meta property="og:image:width" content="900"><meta property="og:image:height" content="600"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Pickleball Hooked — A Better Home for Your Pickleball Gear"><meta name="twitter:description" content="Pickleball Hooked is a purpose-built hook that keeps your paddle organized, protected, and ready for the next game. Hook your paddle. Grab it. Play."><meta name="twitter:image" content="https://pickleballhooked.com/photos/hero-main.webp"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Pickleball Hooked","url":"https://pickleballhooked.com/","description":"Pickleball Hooked is a purpose-built hook that keeps your paddle organized, protected, and ready for the next game.","sameAs":["https://www.facebook.com/pickleballhooked","https://www.instagram.com/pickleballhooked"]},{"@type":"WebSite","name":"Pickleball Hooked","url":"https://pickleballhooked.com/"}]}</script><!-- Google tag (gtag.js) -->
+<meta property="og:type" content="website"><meta property="og:site_name" content="Pickleball Hooked"><meta property="og:title" content="Pickleball Hooked — A Better Home for Your Pickleball Gear"><meta property="og:description" content="Pickleball Hooked is a purpose-built hook that keeps your paddle organized, protected, and ready for the next game. Hook your paddle. Grab it. Play."><meta property="og:url" content="https://pickleballhooked.com/"><meta property="og:image" content="https://pickleballhooked.com/photos/hero-three-paddles-real.webp"><meta property="og:image:width" content="1600"><meta property="og:image:height" content="1280"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Pickleball Hooked — A Better Home for Your Pickleball Gear"><meta name="twitter:description" content="Pickleball Hooked is a purpose-built hook that keeps your paddle organized, protected, and ready for the next game. Hook your paddle. Grab it. Play."><meta name="twitter:image" content="https://pickleballhooked.com/photos/hero-three-paddles-real.webp"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Pickleball Hooked","url":"https://pickleballhooked.com/","description":"Pickleball Hooked is a purpose-built hook that keeps your paddle organized, protected, and ready for the next game.","sameAs":["https://www.facebook.com/pickleballhooked","https://www.instagram.com/pickleball.hooked"]},{"@type":"WebSite","name":"Pickleball Hooked","url":"https://pickleballhooked.com/"}]}</script><!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1WD2VC1B7J"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -234,7 +241,6 @@ document.addEventListener('submit', function(){ gtag('event', 'form_submit', {})
     <div class="nav-links">
       <a href="#how">How It Works</a>
       <a href="#shop">Shop</a>
-      <a href="#dugout">Dugout</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
       <a class="nav-cta" href="#shop">Shop Pickleball Hook</a>
@@ -252,7 +258,7 @@ document.addEventListener('submit', function(){ gtag('event', 'form_submit', {})
       <a class="btn btn-ghost" href="#how">See How It Works &darr;</a>
     </div>
     <div class="hero-img">
-      <picture><source media="(max-width:680px)" srcset="photos/hero-main-mobile.webp" width="650" height="812"><img src="photos/hero-main.webp" width="900" height="600" alt="Pickleball Hooked holders on a court fence, a red Single Hook and a blue Duo holding three paddles"></picture>
+      <picture><source media="(max-width:680px)" srcset="photos/hero-three-paddles-real-mobile.webp" width="1200" height="1600"><img src="photos/hero-three-paddles-real.webp" width="1600" height="1280" alt="Three pickleball paddles hanging from Pickleball Hook holders on a court fence in Naples, Florida"></picture>
     </div>
     <div class="trust-strip" style="margin-top:26px">
       <span>Made in America</span><span class="dotsep">·</span>
@@ -295,7 +301,7 @@ document.addEventListener('submit', function(){ gtag('event', 'form_submit', {})
         <li><span class="ckk">✓</span><span><b>One spot that's yours</b> — your paddle stays put, not lost in someone else's pile.</span></li>
       </ul>
     </div>
-    <div class="shot"><img src="photos/solution-real-court.webp" width="1392" height="974" loading="lazy" alt="Pickleball paddle hanging in a Pickleball Hook on a chain-link court fence"></div>
+    <div class="shot"><img src="photos/solution-red-hook-real.webp" width="1200" height="1600" loading="lazy" alt="Red Pickleball Hook holding a paddle by its handle on a chain-link court fence"></div>
   </div>
 </section>
 
@@ -319,6 +325,22 @@ document.addEventListener('submit', function(){ gtag('event', 'form_submit', {})
         <div class="img"><img src="photos/step-grab-play.webp" width="1376" height="1824" loading="lazy" alt="Hand grabbing a paddle out of the Pickleball Hook, ready to play"></div>
         <div class="body"><span class="n">3</span><h3>Grab it and play</h3><p>When your game's called, it's right there at hand height.</p></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4B · SEE IT COURTSIDE -->
+<section class="video-section" id="video">
+  <div class="wrap">
+    <div class="center">
+      <div class="kicker">See It Courtside</div>
+      <h2>Walk up. Hang it. Play.</h2>
+      <p class="lede" style="margin:0 auto">Real court, real paddles, no setup. Your paddle is off the ground and ready when your game is called.</p>
+    </div>
+    <div class="video-shell">
+      <video controls playsinline preload="metadata" poster="photos/video-poster-lineup.jpg" width="720" height="1280" aria-label="Video of a player hanging a pickleball paddle on a Pickleball Hook at a court fence">
+        <source src="videos/walk-up-and-hang.mp4" type="video/mp4">
+      </video>
     </div>
   </div>
 </section>
@@ -452,7 +474,7 @@ document.addEventListener('submit', function(){ gtag('event', 'form_submit', {})
       <h2>Where players wait.</h2>
       <p class="lede" style="margin:0 auto">Between games, your paddle hangs ready — not on the ground.</p>
     </div>
-    <div class="shot"><img src="photos/courtside-sunset-real.webp" width="1584" height="1616" loading="lazy" alt="Player waiting courtside with paddle hanging from a Pickleball Hook on the fence"></div>
+    <div class="shot"><img src="photos/courtside-black-paddle-real.webp" width="1400" height="1867" loading="lazy" alt="Pickleball paddle hanging from a Pickleball Hook on a court fence with palm trees behind it"></div>
   </div>
 </section>
 
@@ -561,7 +583,7 @@ document.addEventListener('submit', function(){ gtag('event', 'form_submit', {})
     <span>© 2026 Pickleball Hooked · pickleballhooked.com</span>
     <span class="socials">
       <a href="https://www.facebook.com/pickleballhooked" target="_blank" rel="noopener" aria-label="Pickleball Hooked on Facebook"><svg viewBox="0 0 24 24" fill="#1877F2"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047v-2.66c0-3.025 1.792-4.697 4.533-4.697 1.313 0 2.686.236 2.686.236v2.971H15.83c-1.491 0-1.956.93-1.956 1.886v2.264h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg></a>
-      <a href="https://www.instagram.com/pickleballhooked" target="_blank" rel="noopener" aria-label="Pickleball Hooked on Instagram"><svg viewBox="0 0 24 24" fill="#E4405F"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+      <a href="https://www.instagram.com/pickleball.hooked" target="_blank" rel="noopener" aria-label="Pickleball Hooked on Instagram"><svg viewBox="0 0 24 24" fill="#E4405F"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
     </span>
     <span>Designed and 3D-printed in Naples, Florida</span>
   </div>
