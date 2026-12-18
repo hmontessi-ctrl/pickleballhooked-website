@@ -94,7 +94,7 @@
   /* problem + solution photos: capped, centered, stretched to the text column's full height */
   .problem .shot,.sol-grid .shot{max-width:460px;width:100%;margin-left:auto;margin-right:auto}
   .problem .shot img,.sol-grid .shot img{height:100%}
-  .sol-grid .shot img{object-position:50% 28%}
+  .sol-grid .shot img{object-position:50% 42%}
 
   /* ---------- how ---------- */
   .how{background:var(--bg2)}
@@ -219,6 +219,23 @@
   footer .socials{display:flex;gap:14px;align-items:center}
   footer .socials a{display:inline-flex}
   footer .socials svg{width:22px;height:22px;display:block}
+
+  /* Dec 17 flush/hero fix */
+  section[id],header[id]{scroll-margin-top:118px}
+  .hero{isolation:isolate;overflow:hidden;padding:170px 0 90px;min-height:780px;display:flex;align-items:center}
+  .hero-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+  .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,6,7,.72),rgba(5,6,7,.58) 45%,rgba(10,10,11,.92))}
+  .hero .sub{color:#e2e2e6;text-shadow:0 2px 18px #000}
+  .hero h1{text-shadow:0 3px 28px rgba(0,0,0,.65)}
+  .hero .trust-strip{color:#ececf0}
+  .hero-note{color:#c9c9cf}
+  @media(max-width:680px){.hero{min-height:720px;padding:150px 0 70px}.hero-bg{object-position:50% 38%}}
+  .problem .shot,.sol-grid .shot{position:relative;min-height:320px}
+  .problem .shot img,.sol-grid .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  @media(max-width:860px){.problem .shot,.sol-grid .shot{height:420px;min-height:420px}}
+  .tier .tprice{min-height:86px}
+  .tier .colors-pick{min-height:78px;align-content:flex-start}
+  .tier .mix-slot{min-height:24px}
 </style>
 <script defer src="https://stats.mojolabsai.com/script.js" data-website-id="2fcfb508-6bf8-42b8-a7c0-bf0e3f0b7806"></script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||!window.umami)return;var h=a.getAttribute('href')||'';if(h.indexOf('tel:')===0)umami.track('call-click');else if(h.indexOf('mailto:')===0)umami.track('email-click');});</script>
@@ -250,15 +267,13 @@ document.addEventListener('submit', function(){ gtag('event', 'form_submit', {})
 
 <!-- 1 · HERO -->
 <header class="hero" id="top">
+  <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="photos/step-hook-video-frame.webp" aria-hidden="true"><source src="videos/step-hook-loop.mp4" type="video/mp4"></video>
   <div class="wrap">
     <h1>The Pickleball Paddle Holder That <span class="volt">Hooks on the Fence.</span></h1>
     <p class="sub">Hang your paddle on the court fence while you wait your turn. No more paddles on the ground. Grab it when your game is called.</p>
-    <div class="cta-row" style="margin-bottom:56px">
+    <div class="cta-row" style="margin-bottom:34px">
       <a class="btn" href="#shop">Shop Pickleball Hook</a>
       <a class="btn btn-ghost" href="#how">See How It Works &darr;</a>
-    </div>
-    <div class="hero-img">
-      <picture><source media="(max-width:680px)" srcset="photos/hero-three-paddles-real-mobile.webp" width="1200" height="1600"><img src="photos/hero-three-paddles-real.webp" width="1600" height="1280" alt="Three pickleball paddles hanging from Pickleball Hook holders on a court fence in Naples, Florida"></picture>
     </div>
     <div class="trust-strip" style="margin-top:26px">
       <span>Made in America</span><span class="dotsep">·</span>
@@ -314,7 +329,7 @@ document.addEventListener('submit', function(){ gtag('event', 'form_submit', {})
     </div>
     <div class="steps">
       <div class="step">
-        <div class="img" style="position:relative"><video autoplay muted loop playsinline preload="metadata" poster="photos/step-hook-video-frame.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(24px) brightness(.7);transform:scale(1.2)" aria-hidden="true"><source src="videos/step-hook-loop.mp4" type="video/mp4"></video><video autoplay muted loop playsinline preload="metadata" poster="photos/step-hook-video-frame.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain" aria-label="Hands hooking a paddle onto a Pickleball Hook on a court fence rail"><source src="videos/step-hook-loop.mp4" type="video/mp4"></video></div>
+        <div class="img"><img src="photos/step-hook-on-fence-real.webp" loading="lazy" alt="Red Pickleball Hook sliding over a court fence rail"></div>
         <div class="body"><span class="n">1</span><h3>Hook it on</h3><p>Slides over any standard fence rail. No tools, no straps, no setup.</p></div>
       </div>
       <div class="step">
@@ -373,7 +388,7 @@ document.addEventListener('submit', function(){ gtag('event', 'form_submit', {})
       <h2>Get yours.</h2>
       <p class="lede" style="margin:0 auto">Pick a pack, pick your color. Every hook is printed to order.</p>
     </div>
-    <div class="tiers">
+    <div class="tiers duo-tiers">
       <div class="tier" data-photo-pattern="photos/single-{color}.webp">
         <div class="pimg"><img class="card-photo" src="photos/single-studio.webp" width="1920" height="1280" loading="lazy" alt="One Pickleball Hook"></div>
         <h3><a href="single-pickleball-paddle-holder.html" style="color:inherit;text-decoration:none">Single Pickleball Paddle Holder</a></h3>
@@ -391,6 +406,7 @@ document.addEventListener('submit', function(){ gtag('event', 'form_submit', {})
           <span class="cdot pink" data-color="Pink/Magenta" title="Pink/Magenta"></span>
           <span>Color</span>
         </div>
+        <p class="mix-slot" aria-hidden="true"></p>
         <ul class="includes">
           <li><span class="ck">✓</span>1 × paddle holder</li>
           <li><span class="ck">✓</span>Fits standard fence rails &amp; paddle handles</li>
@@ -419,7 +435,7 @@ document.addEventListener('submit', function(){ gtag('event', 'form_submit', {})
           <span class="cdot pink" data-color="Pink/Magenta" title="Pink/Magenta"></span>
           <span>Color</span>
         </div>
-        <p class="mix-hint">Want mixed colors? Just say so in your text.</p>
+        <p class="mix-hint mix-slot">Want mixed colors? Just say so in your text.</p>
         <ul class="includes">
           <li><span class="ck">✓</span>1 Double holder, holds 2 paddles</li>
           <li><span class="ck">✓</span>Fits standard fence rails &amp; paddle handles</li>
