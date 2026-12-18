@@ -229,17 +229,18 @@
   /* Hero: desktop split, text left + vertical video right at native 9:16 (720x1280, never stretched);
      mobile the same video becomes the full background, where vertical fits the screen */
   .hero{isolation:isolate;overflow:hidden;padding:146px 0 56px}
-  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:52px;align-items:stretch}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:48px;align-items:stretch}
   .hero-copy{display:flex;flex-direction:column;justify-content:center;min-width:0}
   .hero-copy h1{text-align:left;margin:0 0 20px;font-size:clamp(44px,5.4vw,68px);max-width:640px}
   .hero-copy .sub{text-align:left;margin:0 0 34px;max-width:560px}
   .hero-copy .cta-row{justify-content:flex-start}
   .hero-copy .trust-strip{justify-content:flex-start;margin:26px 0 0}
   .hero-copy .hero-note{text-align:left}
-  .hero-media{aspect-ratio:9/16;width:320px;border-radius:24px;overflow:hidden;background:#000;
+  .hero-media{aspect-ratio:4/5;width:440px;border-radius:24px;overflow:hidden;background:#000;
     box-shadow:0 36px 100px rgba(0,0,0,.7),0 0 0 1px rgba(200,243,29,.22)}
-  .hero-media video{display:block;width:100%;height:100%;object-fit:cover}
-  @media(max-width:960px){.hero-grid{grid-template-columns:minmax(0,1fr) 280px;gap:36px}.hero-media{width:280px}}
+  .hero-media video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+  @media(max-width:1080px){.hero-grid{grid-template-columns:minmax(0,1fr) 360px;gap:36px}.hero-media{width:360px}}
+  @media(max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr) 300px;gap:28px}.hero-media{width:300px}}
   @media(max-width:800px){
     .hero{padding:150px 0 72px;min-height:740px;display:flex;align-items:center}
     .hero-grid{display:block;width:100%}
@@ -258,6 +259,16 @@
   .tier .tprice{min-height:86px}
   .tier .colors-pick{min-height:78px;align-content:flex-start}
   .tier .mix-slot{min-height:24px}
+
+  /* full subject, never cropped: whole photo contained, blurred copy fills the box */
+  .full{position:relative;isolation:isolate;background:#101012}
+  .full::before{content:"";position:absolute;inset:-28px;background-image:var(--bg);background-size:cover;background-position:center;filter:blur(26px) brightness(.48) saturate(1.15);z-index:0}
+  .full img{z-index:1;object-fit:contain!important}
+  .step .img.full img,.life .shot.full img{position:relative}
+  .trust-strip .dotsep{display:none}.trust-strip{gap:8px 18px}
+  .sol-grid .shot{max-width:360px}
+  .life .shot{max-width:540px}
+  .life .shot img{aspect-ratio:4/5}
 </style>
 <script defer src="https://stats.mojolabsai.com/script.js" data-website-id="2fcfb508-6bf8-42b8-a7c0-bf0e3f0b7806"></script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||!window.umami)return;var h=a.getAttribute('href')||'';if(h.indexOf('tel:')===0)umami.track('call-click');else if(h.indexOf('mailto:')===0)umami.track('email-click');});</script>
@@ -342,7 +353,7 @@ document.addEventListener('submit', function(){ gtag('event', 'form_submit', {})
         <li><span class="ckk">✓</span><span><b>One spot that's yours</b> — your paddle stays put, not lost in someone else's pile.</span></li>
       </ul>
     </div>
-    <div class="shot"><img src="photos/solution-red-hook-real.webp" width="1200" height="1600" loading="lazy" alt="Red Pickleball Hook holding a paddle by its handle on a chain-link court fence"></div>
+    <div class="shot full" style="--bg:url(photos/solution-red-hook-real.webp)"><img style="transform:scale(.96)" src="photos/solution-red-hook-real.webp" width="1200" height="1600" loading="lazy" alt="Red Pickleball Hook holding a paddle by its handle on a chain-link court fence"></div>
   </div>
 </section>
 
@@ -355,15 +366,15 @@ document.addEventListener('submit', function(){ gtag('event', 'form_submit', {})
     </div>
     <div class="steps">
       <div class="step">
-        <div class="img"><img src="photos/step-hook-on-fence-video.webp" width="1200" height="900" loading="lazy" alt="Red Pickleball Hook over a court fence rail, holding a paddle by its handle"></div>
+        <div class="img full" style="--bg:url(photos/step-hook-on-fence-video.webp)"><img style="transform:scale(.85)" src="photos/step-hook-on-fence-video.webp" width="1200" height="900" loading="lazy" alt="Red Pickleball Hook over a court fence rail, holding a paddle by its handle"></div>
         <div class="body"><span class="n">1</span><h3>Hook it on</h3><p>Slides over any standard fence rail. No tools, no straps, no setup.</p></div>
       </div>
       <div class="step">
-        <div class="img"><img src="photos/hero-three-paddles-real.webp" width="1600" height="1280" loading="lazy" alt="Three pickleball paddles hanging in Pickleball Hooks on a court fence"></div>
+        <div class="img full" style="--bg:url(photos/hero-three-paddles-real.webp)"><img style="transform:scale(.89)" src="photos/hero-three-paddles-real.webp" width="1600" height="1280" loading="lazy" alt="Three pickleball paddles hanging in Pickleball Hooks on a court fence"></div>
         <div class="body"><span class="n">2</span><h3>Slide your paddle in</h3><p>The cradle grips your paddle handle snugly and securely.</p></div>
       </div>
       <div class="step">
-        <div class="img"><img src="photos/step-grab-ready-real.webp" width="1200" height="900" loading="lazy" alt="Paddle hanging ready at hand height in a Pickleball Hook on the court fence"></div>
+        <div class="img"><img src="photos/step-grab-hooks-real.webp" width="1000" height="800" loading="lazy" alt="Three paddles hanging ready at hand height in red and blue Pickleball Hooks on the court fence"></div>
         <div class="body"><span class="n">3</span><h3>Grab it and play</h3><p>When your game's called, it's right there at hand height.</p></div>
       </div>
     </div>
@@ -484,7 +495,7 @@ document.addEventListener('submit', function(){ gtag('event', 'form_submit', {})
       <h2>Where players wait.</h2>
       <p class="lede" style="margin:0 auto">Between games, your paddle hangs ready — not on the ground.</p>
     </div>
-    <div class="shot"><img src="photos/courtside-black-paddle-wide.webp" width="1600" height="1200" loading="lazy" alt="Pickleball paddle hanging from a Pickleball Hook on a court fence with palm trees behind it"></div>
+    <div class="shot full" style="--bg:url(photos/double-two-paddles.webp)"><img style="transform:scale(.98)" src="photos/double-two-paddles.webp" width="1376" height="1824" loading="lazy" alt="Two paddles hanging from an orange Double Pickleball Hook on a court fence at sunset, palm trees behind"></div>
   </div>
 </section>
 
