@@ -219,6 +219,39 @@
   footer .socials{display:flex;gap:14px;align-items:center}
   footer .socials a{display:inline-flex}
   footer .socials svg{width:22px;height:22px;display:block}
+
+  /* Dec 19 crop + header fix (Hugo screenshots): no headline under the header, full paddles */
+  html{scroll-padding-top:124px}
+  section[id],header[id]{scroll-margin-top:124px}
+  nav{transition:transform .28s ease;background:rgba(10,10,11,.92)}
+  nav.nav-hidden{transform:translateY(-105%)}
+  @media(max-width:680px){
+    html{scroll-padding-top:92px}
+    section[id],header[id]{scroll-margin-top:92px}
+    .nav-inner{height:72px}
+    .brand-logo{height:56px;width:56px}
+  }
+  .problem .split,.sol-grid,.printed .split{align-items:center}
+  .problem .shot,.sol-grid .shot,.shot.tall{position:relative;min-height:0;height:auto}
+  .problem .shot img,.sol-grid .shot img,.shot.tall img{position:static;width:100%;height:auto;object-fit:cover}
+  .problem .shot{max-width:540px}.problem .shot img{aspect-ratio:3/2}
+  .sol-grid .shot{max-width:410px}.sol-grid .shot img{aspect-ratio:4/5}
+  .steps{align-items:stretch}
+  .step .img{aspect-ratio:1/1}
+  .step .img img,.step:first-child .img img{object-fit:cover;object-position:50% 50%}
+  .step .body{padding:18px 22px 20px}
+  .step .n{margin-bottom:10px}
+  .life .shot{max-width:500px}
+  .life .shot img{aspect-ratio:3/4;object-fit:cover;object-position:50% 50%}
+  #guarantee .shot{max-width:420px;margin:0 auto}
+  #guarantee .shot img{aspect-ratio:4/5}
+  .printed .shot img{aspect-ratio:1/1}
+  #guarantee .shot img{aspect-ratio:4/5}
+  @media(max-width:860px){
+    .problem .shot,.sol-grid .shot,.shot.tall{height:auto;min-height:0}
+    .sol-grid .shot,#guarantee .shot{max-width:380px}
+  }
+  .hero-img{max-width:720px}
 </style><!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1WD2VC1B7J"></script>
 <script>
@@ -233,7 +266,7 @@ document.addEventListener('submit', function(){ gtag('event', 'form_submit', {})
 <header class="hero"><div class="wrap"><div class="kicker" style="text-align:center">Pickleball Fence Hook</div>
 <h1>Double Pickleball Paddle Holder</h1><p class="sub">Double pickleball paddle holder: one fence hook that holds two paddles off the ground while you wait to play. $20, flat $4.95 shipping, 90-Day Guarantee.</p>
 <div class="cta-row" style="margin-bottom:40px"><a class="btn" href="https://buy.stripe.com/dRm6oH0jz3CL10BbiD57W01" rel="noopener">Buy Now — $20.00</a><a class="btn btn-ghost" href="sms:+12397779901?body=Hi!%20I%27d%20like%20to%20order%20the%20Pickleball%20Hook%20DOUBLE%20(1%20holder%2C%20holds%202%20paddles%2C%20%2420).%20Color%3A%20">or text to order</a></div>
-<div class="hero-img"><img src="photos/double-holder-empty.webp" width="1920" height="1280" alt="Double Pickleball Hook holder in orange, one holder that holds two paddles"></div>
+<div class="hero-img"><img src="photos/double-black-big.webp" width="960" height="768" alt="Double Pickleball Hook holder in orange, one holder that holds two paddles"></div>
 <div class="trust-strip" style="margin-top:26px"><span>Made in America</span><span class="dotsep">·</span><span>Printed in Naples, FL</span><span class="dotsep">·</span><span>90-Day Guarantee</span><span class="dotsep">·</span><span>Flat $4.95 shipping</span></div>
 </div></header>
 <section><div class="wrap" style="max-width:760px"><h2>One holder, two paddles</h2><p class="lede">The Double is one pickleball paddle fence holder that holds two paddles side by side. It slides over any standard court fence rail, no tools, no straps, no setup. Both paddles hang at hand height while you wait, instead of leaning against the fence or lying on the ground.</p>
@@ -278,6 +311,22 @@ a.is-loading::before{content:"";display:inline-block;width:15px;height:15px;marg
       if(a.dataset.label) a.textContent=a.dataset.label;
     });
   });
+})();
+</script>
+
+<script>
+(function(){
+  var nav=document.querySelector('nav'), last=window.scrollY||0, ticking=false;
+  function onScroll(){
+    var y=window.scrollY||0;
+    if(y<80){nav.classList.remove('nav-hidden')}
+    else if(y>last+6){nav.classList.add('nav-hidden')}
+    else if(y<last-6){nav.classList.remove('nav-hidden')}
+    last=y; ticking=false;
+  }
+  window.addEventListener('scroll',function(){
+    if(!ticking){ticking=true;requestAnimationFrame(onScroll)}
+  },{passive:true});
 })();
 </script>
 </body></html>
