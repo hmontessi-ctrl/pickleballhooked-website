@@ -313,6 +313,19 @@
   .life .shot img{aspect-ratio:4/5;object-fit:cover;object-position:50% 42%}
   .sol-grid .shot{max-width:460px}
   .step .img img{object-fit:cover}
+
+  /* Hugo hero Dec 19: portrait video full-bleed right edge, no box */
+  @media(min-width:801px){
+    .hero{padding:0;min-height:760px;display:flex;align-items:center}
+    .hero-grid{display:block;width:100%}
+    .hero-copy{max-width:560px;padding:150px 0 70px}
+    .hero-media{position:absolute;top:0;right:0;bottom:0;width:min(40vw,540px);height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}
+    .hero-media video{object-position:50% 35%}
+  }
+  @media(max-width:800px){.hero::after{background:linear-gradient(180deg,rgba(5,6,7,.82),rgba(5,6,7,.66) 45%,rgba(10,10,11,.95))}}
+  @media (prefers-reduced-motion:reduce){.hero-media video{display:none}.hero-media{background:url(photos/hero-poster-three.webp) center/cover}}
+  .steps{align-items:stretch}.step{display:flex;flex-direction:column}.step .img{aspect-ratio:4/3;flex:none}
+  .step .img img{object-position:50% 45%}.step:first-child .img img{object-position:50% 52%}.step .body{padding:20px 24px 22px}
 </style>
 <script defer src="https://stats.mojolabsai.com/script.js" data-website-id="2fcfb508-6bf8-42b8-a7c0-bf0e3f0b7806"></script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||!window.umami)return;var h=a.getAttribute('href')||'';if(h.indexOf('tel:')===0)umami.track('call-click');else if(h.indexOf('mailto:')===0)umami.track('email-click');});</script>
@@ -362,7 +375,7 @@ document.addEventListener('submit', function(){ gtag('event', 'form_submit', {})
       <p class="hero-note">MADE FOR PICKLEBALL · BUILT TO KEEP YOU ORGANIZED</p>
     </div>
     <div class="hero-media">
-      <video autoplay muted loop playsinline preload="auto" poster="photos/antonio-wide-hero-poster.webp" aria-label="Hooking a pickleball paddle onto the court fence"><source src="videos/antonio-wide-hero.mp4" type="video/mp4"></video>
+      <video autoplay muted loop playsinline preload="auto" poster="photos/hero-poster-three.webp" aria-label="Hooking a pickleball paddle onto the court fence"><source src="videos/hero-hooks-paddle.mp4" type="video/mp4"></video>
     </div>
   </div>
 </header>
@@ -411,7 +424,7 @@ document.addEventListener('submit', function(){ gtag('event', 'form_submit', {})
     </div>
     <div class="steps">
       <div class="step">
-        <div class="img"><img src="photos/step-hook-on-fence-video.webp" width="1200" height="900" loading="lazy" alt="Red Pickleball Hook over a court fence rail, holding a paddle by its handle"></div>
+        <div class="img"><img src="photos/step-hook-red-real.webp" width="900" height="1600" loading="lazy" alt="Red Pickleball Hook over the court fence rail holding a red Selkirk paddle, blue courts and palms behind"></div>
         <div class="body"><span class="n">1</span><h3>Hook it on</h3><p>Slides over any standard fence rail. No tools, no straps, no setup.</p></div>
       </div>
       <div class="step">
