@@ -358,6 +358,18 @@
     .problem .shot,.sol-grid .shot,.shot.tall{height:auto;min-height:0}
     .sol-grid .shot,#guarantee .shot{max-width:380px}
   }
+  /* Dec 21 Hugo: mobile hero video must be SEEN. Was background under 82-95% black scrim.
+     Now full-bleed video right under the header, no box, no scrim, headline below. Desktop unchanged. */
+  @media(max-width:800px){
+    .hero{padding:98px 0 44px;min-height:0;display:block}
+    .hero::after{display:none}
+    .hero-grid{display:flex;flex-direction:column;width:100%}
+    .hero-media{order:-1;position:relative;inset:auto;z-index:0;width:calc(100% + 48px);margin:0 -24px 28px;height:58svh;min-height:420px;max-height:560px;aspect-ratio:auto;border-radius:0;box-shadow:none}
+    .hero-media video{object-position:50% 38%}
+    .hero-copy h1{text-shadow:none}
+    .hero-copy .sub{color:var(--gray);text-shadow:none}
+  }
+  @media(max-width:680px){.hero{padding-top:72px}}
 </style>
 <script defer src="https://stats.mojolabsai.com/script.js" data-website-id="2fcfb508-6bf8-42b8-a7c0-bf0e3f0b7806"></script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||!window.umami)return;var h=a.getAttribute('href')||'';if(h.indexOf('tel:')===0)umami.track('call-click');else if(h.indexOf('mailto:')===0)umami.track('email-click');});</script>
@@ -765,6 +777,11 @@ a.is-loading::before{content:"";display:inline-block;width:15px;height:15px;marg
     if(!ticking){ticking=true;requestAnimationFrame(onScroll)}
   },{passive:true});
 })();
+</script>
+<script>
+(function(){var v=document.querySelector('.hero-media video');if(!v)return;v.muted=true;v.setAttribute('muted','');
+function go(){var p=v.play();if(p&&p.catch)p.catch(function(){});}
+go();document.addEventListener('touchstart',go,{once:true,passive:true});document.addEventListener('visibilitychange',function(){if(!document.hidden)go();});})();
 </script>
 </body>
 </html>
