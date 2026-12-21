@@ -377,6 +377,15 @@
   .printed .shot img[src*="holders-both"]{aspect-ratio:3/2;object-fit:cover}
   .shirt .sbtn{flex-direction:column;gap:1px;line-height:1.2}
   .shirt .sbtn small{font-size:11px;font-weight:700;opacity:.85}
+
+  /* Dec 21 Hugo: tap-for-sound on hero video (muted autoplay, tap unmutes) */
+  .hero-sound{position:absolute;right:16px;bottom:16px;z-index:5;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 18px;border:2px solid var(--volt);border-radius:999px;background:rgba(10,10,11,.82);color:#fff;font:inherit;font-size:15px;font-weight:800;letter-spacing:.01em;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+  .hero-sound svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--volt);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .hero-sound .waves{display:none}
+  .hero-sound[aria-pressed="true"] .waves{display:block}
+  .hero-sound[aria-pressed="true"] .slash{display:none}
+  .hero-sound:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){.hero-sound{display:none}}
 </style>
 <script defer src="https://stats.mojolabsai.com/script.js" data-website-id="2fcfb508-6bf8-42b8-a7c0-bf0e3f0b7806"></script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||!window.umami)return;var h=a.getAttribute('href')||'';if(h.indexOf('tel:')===0)umami.track('call-click');else if(h.indexOf('mailto:')===0)umami.track('email-click');});</script>
@@ -426,7 +435,8 @@ document.addEventListener('submit', function(){ gtag('event', 'form_submit', {})
       <p class="hero-note">MADE FOR PICKLEBALL · BUILT TO KEEP YOU ORGANIZED</p>
     </div>
     <div class="hero-media">
-      <video autoplay muted loop playsinline preload="auto" poster="photos/hero-poster-three.webp" aria-label="Hooking a pickleball paddle onto the court fence"><source src="videos/hero-hooks-paddle.mp4" type="video/mp4"></video>
+      <video autoplay muted loop playsinline preload="auto" poster="photos/hero-poster-three.webp" aria-label="Hooking a pickleball paddle onto the court fence"><source src="videos/hero-hooks-paddle-sound.mp4" type="video/mp4"></video>
+      <button class="hero-sound" type="button" aria-pressed="false" aria-label="Turn hero video sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"></path><path class="slash" d="m16 9 5 6M21 9l-5 6"></path><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.4 9.4 0 0 1 0 13"></path></svg><span>Tap for sound</span></button>
     </div>
   </div>
 </header>
@@ -600,7 +610,7 @@ document.addEventListener('submit', function(){ gtag('event', 'form_submit', {})
     </div>
     <div class="tiers bundle-tiers">
       <div class="tier">
-        <div class="pimg"><img src="photos/bundle-2singles-pop.webp" loading="lazy" alt="Two Single holders, teal and red, each holding a full paddle"></div>
+        <div class="pimg"><img src="photos/bundle-2singles-red-fence.webp" loading="lazy" alt="Two red Single holders hooked on a pickleball court fence"></div>
         <h3>2 Singles</h3>
         <p class="qty">2 Single holders, 1 paddle each</p>
         <div class="tprice" style="min-height:0">$22</div>
@@ -828,7 +838,16 @@ a.is-loading::before{content:"";display:inline-block;width:15px;height:15px;marg
 <script>
 (function(){var v=document.querySelector('.hero-media video');if(!v)return;v.muted=true;v.setAttribute('muted','');
 function go(){var p=v.play();if(p&&p.catch)p.catch(function(){});}
-go();document.addEventListener('touchstart',go,{once:true,passive:true});document.addEventListener('visibilitychange',function(){if(!document.hidden)go();});})();
+go();document.addEventListener('touchstart',go,{once:true,passive:true});document.addEventListener('visibilitychange',function(){if(!document.hidden)go();});
+var b=document.querySelector('.hero-sound');if(!b)return;
+b.addEventListener('click',function(){
+  v.muted=!v.muted;
+  if(v.muted){v.setAttribute('muted','');}else{v.removeAttribute('muted');v.volume=1;}
+  b.setAttribute('aria-pressed',String(!v.muted));
+  b.setAttribute('aria-label',v.muted?'Turn hero video sound on':'Turn hero video sound off');
+  b.querySelector('span').textContent=v.muted?'Tap for sound':'Sound on';
+  go();
+});})();
 </script>
 </body>
 </html>
