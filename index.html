@@ -370,6 +370,13 @@
     .hero-copy .sub{color:var(--gray);text-shadow:none}
   }
   @media(max-width:680px){.hero{padding-top:72px}}
+
+  /* Dec 21 photo fix: bundle paddles full in frame, portrait, centered */
+  .bundle-tiers .pimg{aspect-ratio:4/5}
+  .bundle-tiers .pimg img{object-fit:cover;object-position:50% 50%}
+  .printed .shot img[src*="holders-both"]{aspect-ratio:3/2;object-fit:cover}
+  .shirt .sbtn{flex-direction:column;gap:1px;line-height:1.2}
+  .shirt .sbtn small{font-size:11px;font-weight:700;opacity:.85}
 </style>
 <script defer src="https://stats.mojolabsai.com/script.js" data-website-id="2fcfb508-6bf8-42b8-a7c0-bf0e3f0b7806"></script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||!window.umami)return;var h=a.getAttribute('href')||'';if(h.indexOf('tel:')===0)umami.track('call-click');else if(h.indexOf('mailto:')===0)umami.track('email-click');});</script>
@@ -468,7 +475,7 @@ document.addEventListener('submit', function(){ gtag('event', 'form_submit', {})
     </div>
     <div class="steps">
       <div class="step">
-        <div class="img"><img src="photos/step-hook-full.webp" width="1080" height="1440" loading="lazy" alt="Red Pickleball Hook over the court fence rail holding a red Selkirk paddle, blue courts and palms behind"></div>
+        <div class="img"><img src="photos/step-hook-straight.webp" width="1080" height="1440" loading="lazy" alt="Red Pickleball Hook over the court fence rail holding a red Selkirk paddle, blue courts and palms behind"></div>
         <div class="body"><span class="n">1</span><h3>Hook it on</h3><p>Slides over any standard fence rail. No tools, no straps, no setup.</p></div>
       </div>
       <div class="step">
@@ -591,9 +598,9 @@ document.addEventListener('submit', function(){ gtag('event', 'form_submit', {})
       <h2>Order more, save more.</h2>
       <p class="lede" style="margin:0 auto">One for you, one for your partner, your family, or your whole foursome.</p>
     </div>
-    <div class="tiers">
+    <div class="tiers bundle-tiers">
       <div class="tier">
-        <div class="pimg"><img src="photos/holders-both.webp" loading="lazy" alt="Two Single paddle holders, teal and red, on black" style="object-position:50% 50%"></div>
+        <div class="pimg"><img src="photos/bundle-2singles-pop.webp" loading="lazy" alt="Two Single holders, teal and red, each holding a full paddle"></div>
         <h3>2 Singles</h3>
         <p class="qty">2 Single holders, 1 paddle each</p>
         <div class="tprice" style="min-height:0">$22</div>
@@ -604,7 +611,7 @@ document.addEventListener('submit', function(){ gtag('event', 'form_submit', {})
         <p class="color-note">You'll pick both colors at checkout.</p>
       </div>
       <div class="tier">
-        <div class="pimg"><img src="photos/courtside-sunset-real.webp" loading="lazy" alt="A Single and a Double holder holding paddles on a Naples court fence" style="object-position:38% 55%"></div>
+        <div class="pimg"><img src="photos/bundle-single-double-pop.webp" loading="lazy" alt="A Single and a blue Double holder holding three full paddles on a Naples court fence"></div>
         <h3>1 Single + 1 Double</h3>
         <p class="qty">Holds 3 paddles together</p>
         <div class="tprice" style="min-height:0">$29</div>
@@ -615,7 +622,7 @@ document.addEventListener('submit', function(){ gtag('event', 'form_submit', {})
         <p class="color-note">You'll pick both colors at checkout.</p>
       </div>
       <div class="tier hot"><div class="flag">FREE SHIPPING</div>
-        <div class="pimg"><img src="photos/double-two-paddles.webp" loading="lazy" alt="Orange Double holder holding two paddles on the fence at sunset" style="object-position:32% 55%"></div>
+        <div class="pimg"><img src="photos/bundle-2doubles-pop.webp" loading="lazy" alt="Orange Double holder holding two full paddles on the fence at sunset"></div>
         <h3>2 Doubles</h3>
         <p class="qty">2 Double holders, holds 4 paddles</p>
         <div class="tprice" style="min-height:0">$38</div>
@@ -636,16 +643,16 @@ document.addEventListener('submit', function(){ gtag('event', 'form_submit', {})
   <div class="wrap">
     <div class="kicker">Court Shirts</div>
     <h2>Shirts made to play in.</h2>
-    <p class="lede">Every design, two ways. <strong>Performance</strong> is lightweight polyester, moisture-wicking for playing. <strong>100% Cotton</strong> is a soft cotton tee if that's what you like. Pick your color and size, printed to order.</p>
+    <p class="lede">Every design, two ways. <strong>Performance is 100% polyester</strong> (Gildan 42000, moisture-wicking, made for playing, not cotton). <strong>100% Cotton</strong> is a Bella+Canvas 3001 soft cotton tee if that's what you like. Pick your color and size, printed to order.</p>
     <div class="shirts-grid">
-      <div class="shirt"><img src="photos/shirt-art/pickleball-hooked.jpg?v=art1" width="1200" height="1200" loading="lazy" alt="Pickleball Hooked pickleball shirt"><div class="sbody"><h3>Pickleball Hooked</h3><div class="sprice">$29.99<small>2XL / 3XL $32.99</small></div><div class="sbtns"><a class="sbtn perf" href="https://pickleball-hooked.printify.me/product/36461559" target="_blank" rel="noopener">Performance</a><a class="sbtn cotton" href="https://pickleball-hooked.printify.me/product/36464350" target="_blank" rel="noopener">100% Cotton</a></div></div></div>
-      <div class="shirt"><img src="photos/shirt-art/pickleball-addict.jpg?v=art1" width="1200" height="1200" loading="lazy" alt="Pickleball Addict Ball pickleball shirt"><div class="sbody"><h3>Pickleball Addict Ball</h3><div class="sprice">$29.99<small>2XL / 3XL $32.99</small></div><div class="sbtns"><a class="sbtn perf" href="https://pickleball-hooked.printify.me/product/36461611" target="_blank" rel="noopener">Performance</a><a class="sbtn cotton" href="https://pickleball-hooked.printify.me/product/36464418" target="_blank" rel="noopener">100% Cotton</a></div></div></div>
-      <div class="shirt"><img src="photos/shirt-art/this-is-my-cardio.jpg?v=art1" width="1200" height="1200" loading="lazy" alt="This Is My Cardio pickleball shirt"><div class="sbody"><h3>This Is My Cardio</h3><div class="sprice">$29.99<small>2XL / 3XL $32.99</small></div><div class="sbtns"><a class="sbtn perf" href="https://pickleball-hooked.printify.me/product/36461835" target="_blank" rel="noopener">Performance</a><a class="sbtn cotton" href="https://pickleball-hooked.printify.me/product/36464684" target="_blank" rel="noopener">100% Cotton</a></div></div></div>
-      <div class="shirt"><img src="photos/shirt-art/dink-responsibly.jpg?v=art1" width="1200" height="1200" loading="lazy" alt="Dink Responsibly pickleball shirt"><div class="sbody"><h3>Dink Responsibly</h3><div class="sprice">$29.99<small>2XL / 3XL $32.99</small></div><div class="sbtns"><a class="sbtn perf" href="https://pickleball-hooked.printify.me/product/36461704" target="_blank" rel="noopener">Performance</a><a class="sbtn cotton" href="https://pickleball-hooked.printify.me/product/36464522" target="_blank" rel="noopener">100% Cotton</a></div></div></div>
-      <div class="shirt"><img src="photos/shirt-art/pickleball-addict-clean.jpg?v=art1" width="1200" height="1200" loading="lazy" alt="Pickleball Addict pickleball shirt"><div class="sbody"><h3>Pickleball Addict</h3><div class="sprice">$29.99<small>2XL / 3XL $32.99</small></div><div class="sbtns"><a class="sbtn perf" href="https://pickleball-hooked.printify.me/product/36461644" target="_blank" rel="noopener">Performance</a><a class="sbtn cotton" href="https://pickleball-hooked.printify.me/product/36464470" target="_blank" rel="noopener">100% Cotton</a></div></div></div>
-      <div class="shirt"><img src="photos/shirt-art/just-one-more-game.jpg?v=art1" width="1200" height="1200" loading="lazy" alt="Just One More Game pickleball shirt"><div class="sbody"><h3>Just One More Game</h3><div class="sprice">$29.99<small>2XL / 3XL $32.99</small></div><div class="sbtns"><a class="sbtn perf" href="https://pickleball-hooked.printify.me/product/36461752" target="_blank" rel="noopener">Performance</a><a class="sbtn cotton" href="https://pickleball-hooked.printify.me/product/36464577" target="_blank" rel="noopener">100% Cotton</a></div></div></div>
-      <div class="shirt"><img src="photos/shirt-art/i-live-here.jpg?v=art1" width="1200" height="1200" loading="lazy" alt="I Live Here pickleball shirt"><div class="sbody"><h3>I Live Here</h3><div class="sprice">$29.99<small>2XL / 3XL $32.99</small></div><div class="sbtns"><a class="sbtn perf" href="https://pickleball-hooked.printify.me/product/36461880" target="_blank" rel="noopener">Performance</a><a class="sbtn cotton" href="https://pickleball-hooked.printify.me/product/36464767" target="_blank" rel="noopener">100% Cotton</a></div></div></div>
-      <div class="shirt"><img src="photos/shirt-art/0-0-2.jpg?v=art1" width="1200" height="1200" loading="lazy" alt="0-0-2 pickleball shirt"><div class="sbody"><h3>0-0-2</h3><div class="sprice">$29.99<small>2XL / 3XL $32.99</small></div><div class="sbtns"><a class="sbtn perf" href="https://pickleball-hooked.printify.me/product/36461784" target="_blank" rel="noopener">Performance</a><a class="sbtn cotton" href="https://pickleball-hooked.printify.me/product/36464626" target="_blank" rel="noopener">100% Cotton</a></div></div></div>
+      <div class="shirt"><img src="photos/shirt-art/pickleball-hooked.jpg?v=art1" width="1200" height="1200" loading="lazy" alt="Pickleball Hooked pickleball shirt"><div class="sbody"><h3>Pickleball Hooked</h3><div class="sprice">$29.99<small>2XL / 3XL $32.99</small></div><div class="sbtns"><a class="sbtn perf" href="https://pickleball-hooked.printify.me/product/36461559" target="_blank" rel="noopener">Performance<small>100% polyester · moisture-wicking</small></a><a class="sbtn cotton" href="https://pickleball-hooked.printify.me/product/36464350" target="_blank" rel="noopener">100% Cotton<small>soft cotton tee</small></a></div></div></div>
+      <div class="shirt"><img src="photos/shirt-art/pickleball-addict.jpg?v=art1" width="1200" height="1200" loading="lazy" alt="Pickleball Addict Ball pickleball shirt"><div class="sbody"><h3>Pickleball Addict Ball</h3><div class="sprice">$29.99<small>2XL / 3XL $32.99</small></div><div class="sbtns"><a class="sbtn perf" href="https://pickleball-hooked.printify.me/product/36461611" target="_blank" rel="noopener">Performance<small>100% polyester · moisture-wicking</small></a><a class="sbtn cotton" href="https://pickleball-hooked.printify.me/product/36464418" target="_blank" rel="noopener">100% Cotton<small>soft cotton tee</small></a></div></div></div>
+      <div class="shirt"><img src="photos/shirt-art/this-is-my-cardio.jpg?v=art1" width="1200" height="1200" loading="lazy" alt="This Is My Cardio pickleball shirt"><div class="sbody"><h3>This Is My Cardio</h3><div class="sprice">$29.99<small>2XL / 3XL $32.99</small></div><div class="sbtns"><a class="sbtn perf" href="https://pickleball-hooked.printify.me/product/36461835" target="_blank" rel="noopener">Performance<small>100% polyester · moisture-wicking</small></a><a class="sbtn cotton" href="https://pickleball-hooked.printify.me/product/36464684" target="_blank" rel="noopener">100% Cotton<small>soft cotton tee</small></a></div></div></div>
+      <div class="shirt"><img src="photos/shirt-art/dink-responsibly.jpg?v=art1" width="1200" height="1200" loading="lazy" alt="Dink Responsibly pickleball shirt"><div class="sbody"><h3>Dink Responsibly</h3><div class="sprice">$29.99<small>2XL / 3XL $32.99</small></div><div class="sbtns"><a class="sbtn perf" href="https://pickleball-hooked.printify.me/product/36461704" target="_blank" rel="noopener">Performance<small>100% polyester · moisture-wicking</small></a><a class="sbtn cotton" href="https://pickleball-hooked.printify.me/product/36464522" target="_blank" rel="noopener">100% Cotton<small>soft cotton tee</small></a></div></div></div>
+      <div class="shirt"><img src="photos/shirt-art/pickleball-addict-clean.jpg?v=art1" width="1200" height="1200" loading="lazy" alt="Pickleball Addict pickleball shirt"><div class="sbody"><h3>Pickleball Addict</h3><div class="sprice">$29.99<small>2XL / 3XL $32.99</small></div><div class="sbtns"><a class="sbtn perf" href="https://pickleball-hooked.printify.me/product/36461644" target="_blank" rel="noopener">Performance<small>100% polyester · moisture-wicking</small></a><a class="sbtn cotton" href="https://pickleball-hooked.printify.me/product/36464470" target="_blank" rel="noopener">100% Cotton<small>soft cotton tee</small></a></div></div></div>
+      <div class="shirt"><img src="photos/shirt-art/just-one-more-game.jpg?v=art1" width="1200" height="1200" loading="lazy" alt="Just One More Game pickleball shirt"><div class="sbody"><h3>Just One More Game</h3><div class="sprice">$29.99<small>2XL / 3XL $32.99</small></div><div class="sbtns"><a class="sbtn perf" href="https://pickleball-hooked.printify.me/product/36461752" target="_blank" rel="noopener">Performance<small>100% polyester · moisture-wicking</small></a><a class="sbtn cotton" href="https://pickleball-hooked.printify.me/product/36464577" target="_blank" rel="noopener">100% Cotton<small>soft cotton tee</small></a></div></div></div>
+      <div class="shirt"><img src="photos/shirt-art/i-live-here.jpg?v=art1" width="1200" height="1200" loading="lazy" alt="I Live Here pickleball shirt"><div class="sbody"><h3>I Live Here</h3><div class="sprice">$29.99<small>2XL / 3XL $32.99</small></div><div class="sbtns"><a class="sbtn perf" href="https://pickleball-hooked.printify.me/product/36461880" target="_blank" rel="noopener">Performance<small>100% polyester · moisture-wicking</small></a><a class="sbtn cotton" href="https://pickleball-hooked.printify.me/product/36464767" target="_blank" rel="noopener">100% Cotton<small>soft cotton tee</small></a></div></div></div>
+      <div class="shirt"><img src="photos/shirt-art/0-0-2.jpg?v=art1" width="1200" height="1200" loading="lazy" alt="0-0-2 pickleball shirt"><div class="sbody"><h3>0-0-2</h3><div class="sprice">$29.99<small>2XL / 3XL $32.99</small></div><div class="sbtns"><a class="sbtn perf" href="https://pickleball-hooked.printify.me/product/36461784" target="_blank" rel="noopener">Performance<small>100% polyester · moisture-wicking</small></a><a class="sbtn cotton" href="https://pickleball-hooked.printify.me/product/36464626" target="_blank" rel="noopener">100% Cotton<small>soft cotton tee</small></a></div></div></div>
     </div>
     <p class="ship-note">Shirts check out in our shirt store and ship separately from holders. Shipping and tax shown at checkout.</p>
   </div>
@@ -686,7 +693,7 @@ document.addEventListener('submit', function(){ gtag('event', 'form_submit', {})
       <details class="qa"><summary>Will it fit my paddle?</summary><p>The cradle is sized to grip pickleball paddle handles snugly.</p></details>
       <details class="qa"><summary>What is it made of?</summary><p>Durable, UV-resistant PETG — a tough material that handles heat and holds up courtside.</p></details>
       <details class="qa"><summary>Is 3D printed strong enough for this?</summary><p>Yes. PETG is a tough engineering material, and the design is purpose-built for the job — this isn't a prototype, it's the finished product.</p></details>
-      <details class="qa"><summary>How do I order?</summary><p>Holders: pick Single or Double above and tap Buy Now, or text us your order instead. Shirts: pick a design and tap Performance or 100% Cotton, they check out in our shirt store.</p></details>
+      <details class="qa"><summary>How do I order?</summary><p>Holders: pick Single or Double above and tap Buy Now, or text us your order instead. Shirts: pick a design and tap Performance (100% polyester) or 100% Cotton, they check out in our shirt store.</p></details>
       <details class="qa"><summary>What else do you make?</summary><p>The Single and Double paddle holders, printed to order in Naples with flat $4.95 shipping (2 Doubles ship free), plus our court shirts above. Shirts ship separately from holders.</p></details>
       <details class="qa"><summary>How long does it take?</summary><p>Every hook is printed to order in Naples, Florida — allow 3–5 business days for printing, plus shipping time. Flat $4.95 shipping, and 2 Doubles ship free.</p></details>
       <details class="qa"><summary>What if mine breaks?</summary><p>You're covered by our 90-Day Guarantee. Text us a photo of the damage and your order confirmation, and we'll send a free replacement — you don't even have to ship the broken one back. After 90 days, replacements are half price, forever.</p></details>
@@ -703,7 +710,7 @@ document.addEventListener('submit', function(){ gtag('event', 'form_submit', {})
     <h2 style="font-size:clamp(26px,3.6vw,36px)">Printed, not mass-produced.</h2>
     <p class="lede">Each Pickleball Hook is 3D printed from <b style="color:var(--ink)">durable, UV-resistant PETG</b> — built for sun, heat, and everyday courtside life. It's simply the smartest way to make exactly the right product, without the compromises of mass-market tooling.</p>
     <p class="lede" style="margin-top:14px">And it's personal: every hook is designed and printed right here in <b style="color:var(--ink)">Naples, Florida</b> — an American maker, not a warehouse overseas.</p>
-  </div><div class="shot tall"><img src="photos/sunset-full.webp" width="1584" height="1584" loading="lazy" alt="Pickleball paddles hanging on a court fence at sunset in Florida"></div></div>
+  </div><div class="shot tall"><img src="photos/holders-both.webp" width="1920" height="1280" loading="lazy" alt="Teal and red 3D printed Pickleball Hooks on black"></div></div>
 </section>
 
 <!-- 10B · CONTACT -->
