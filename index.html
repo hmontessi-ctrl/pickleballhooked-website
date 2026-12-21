@@ -386,6 +386,11 @@
   .hero-sound[aria-pressed="true"] .slash{display:none}
   .hero-sound:focus-visible{outline:3px solid #fff;outline-offset:3px}
   @media (prefers-reduced-motion:reduce){.hero-sound{display:none}}
+  /* Dec 21 Hugo ad hero: 9:16 portrait ad, never cropped (burned-in text), full-bleed */
+  .hero-media video{object-fit:contain;object-position:50% 50%;background:#000}
+  @media(min-width:801px){.hero-media{top:98px;bottom:auto;height:662px;width:min(40vw,372px)}}
+  @media(max-width:800px){.hero-media{height:auto;min-height:0;max-height:none;aspect-ratio:9/16}}
+  @media (prefers-reduced-motion:reduce){.hero-media{background:url(photos/hero-ad-poster-dec21.webp) center/contain no-repeat #000}}
 </style>
 <script defer src="https://stats.mojolabsai.com/script.js" data-website-id="2fcfb508-6bf8-42b8-a7c0-bf0e3f0b7806"></script>
 <script>document.addEventListener('click',function(e){var a=e.target.closest('a');if(!a||!window.umami)return;var h=a.getAttribute('href')||'';if(h.indexOf('tel:')===0)umami.track('call-click');else if(h.indexOf('mailto:')===0)umami.track('email-click');});</script>
@@ -435,7 +440,7 @@ document.addEventListener('submit', function(){ gtag('event', 'form_submit', {})
       <p class="hero-note">MADE FOR PICKLEBALL · BUILT TO KEEP YOU ORGANIZED</p>
     </div>
     <div class="hero-media">
-      <video autoplay muted loop playsinline preload="auto" poster="photos/hero-poster-three.webp" aria-label="Hooking a pickleball paddle onto the court fence"><source src="videos/hero-hooks-paddle-sound.mp4" type="video/mp4"></video>
+      <video autoplay muted loop playsinline preload="auto" poster="photos/hero-ad-poster-dec21.webp" aria-label="Pickleball Hooked paddle holder ad: hang your paddle on the court fence"><source src="videos/hero-ad-dec21.mp4" type="video/mp4"></video>
       <button class="hero-sound" type="button" aria-pressed="false" aria-label="Turn hero video sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"></path><path class="slash" d="m16 9 5 6M21 9l-5 6"></path><path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.4 9.4 0 0 1 0 13"></path></svg><span>Tap for sound</span></button>
     </div>
   </div>
